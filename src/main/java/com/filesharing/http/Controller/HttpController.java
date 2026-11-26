@@ -20,7 +20,16 @@ import java.io.File;
 public class HttpController {
 
     private static File file;
-    static String basePath = "C:/";
+    static String basePath;
+    static {
+        String os = System.getProperty("os.name").toLowerCase();
+        if (os.contains("win")) {
+            basePath = "C:/";
+        } else {
+            // Linux / macOS
+            basePath = "/";
+        }
+    }
     @GetMapping("/")
     public Mono<ResponseEntity<?>> fileExploreNnDownload(@RequestParam(value = "path",required = false , defaultValue = "") String filePath)
     {
