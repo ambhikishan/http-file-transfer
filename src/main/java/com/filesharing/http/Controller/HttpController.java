@@ -59,7 +59,11 @@ public class HttpController {
     private HashMap<String, String> hashMap;
 
     @PostMapping("/")
-    public Mono<ResponseEntity<?>> login(@RequestBody AuthRequest authRequest) {
+    public Mono<ResponseEntity<?>> login(@RequestBody AuthRequest authRequest,@CookieValue(name = "token", required = false) String token) {
+        if(bCryptPasswordEncoder.matches(pwd,token))
+        {
+            return Mono.just(ResponseEntity.ok().build());
+        }
 
         if ("root".equals(authRequest.user()) && pwd.equals(authRequest.password()))
         {
